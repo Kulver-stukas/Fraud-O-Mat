@@ -26,6 +26,7 @@ const TRANSLATIONS = {
     satireHeading: "Сатирический комментарий",
     satireSub: "Те же факты, но без рекламного оптимизма",
     heuristic: "Индекс красных флагов",
+    meterLabels: ["Норм", "Подозрительно", "Полное фуфло"],
     level: ["Низкий", "Умеренный", "Высокий"],
     recommendation: "Вывод и рекомендация",
     caveat: "Ограничение оценки:",
@@ -86,6 +87,7 @@ const TRANSLATIONS = {
     satireHeading: "Satirical commentary",
     satireSub: "The same material, with rather less marketing optimism",
     heuristic: "Red flag index",
+    meterLabels: ["Seems legit", "Suspicious", "Total bullshit"],
     level: ["Low", "Moderate", "High"],
     recommendation: "Conclusion and recommendation",
     caveat: "Assessment limits:",
@@ -252,6 +254,37 @@ function levelIndex(level: AnalysisReport["formal"]["riskLevel"]): number {
   return level === "high" ? 2 : level === "medium" ? 1 : 0;
 }
 
+// Display the existing server-side risk index; never recompute the analysis here.
+// The formal risk categories use the same boundaries (3.5 and 6.5).
+function bullMeter(formal: AnalysisReport["formal"]): string {
+  const d = t();
+  const score = Number(formal.riskIndex);
+  const available = Number.isFinite(score) && score >= 0 && score <= 10;
+  const level = formal.riskLevel === "high" ? "high" : formal.riskLevel === "medium" ? "medium" : "low";
+  const point = (value: number, radius: number) => {
+    const angle = value * Math.PI / 10;
+    return `${(120 - radius * Math.cos(angle)).toFixed(2)} ${(91 - radius * Math.sin(angle)).toFixed(2)}`;
+  };
+  const segments = [{ start: 0, end: 3.5, color: "#50966b" }, { start: 3.5, end: 6.5, color: "#d5a248" }, { start: 6.5, end: 10, color: "#c95049" }];
+  const arcs = segments.map(({ start, end, color }) =>
+    `<path d="M ${point(start, 74)} A 74 74 0 0 1 ${point(end, 74)}" fill="none" stroke="${color}" stroke-width="19"/>`).join("");
+  const ticks = Array.from({ length: 11 }, (_, i) =>
+    `<path d="M ${point(i, 87)} L ${point(i, i % 5 === 0 ? 93 : 90)}" stroke="#766e60" stroke-width="${i % 5 === 0 ? 1.8 : 1}" stroke-linecap="round"/>`).join("");
+  const needle = available ? `<g transform="rotate(${(score * 18 - 90).toFixed(2)} 120 91)"><path d="M 117.5 94 L 118.4 35 L 120 25 L 121.6 35 L 122.5 94 Z" fill="#253039" stroke="#fff9ee" stroke-width=".8" stroke-linejoin="round"/></g><circle cx="120" cy="91" r="6.3" fill="#27323a" stroke="#fff9ee" stroke-width="2"/>` : "";
+  const numeric = available ? score.toFixed(1) : "—";
+  const riskText = available ? d.level[levelIndex(level)] : "—";
+  const accessibility = available ? `role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${score}" aria-label="${escapeHtml(d.heuristic)}" aria-valuetext="${escapeHtml(numeric + " / 10 · " + riskText)}"` : `role="img" aria-label="${escapeHtml(d.heuristic + ": —")}"`;
+  return `<div class="bull-meter ${available ? level : "unavailable"}" ${accessibility}>
+    <div class="meter-title"><span>Bullshit Meter</span><strong class="meter-score">${numeric} <small>/ 10</small></strong></div>
+    <svg class="meter-dial" viewBox="0 -5 240 105" aria-hidden="true" focusable="false">
+      <path d="M ${point(0, 74)} A 74 74 0 0 1 ${point(10, 74)}" stroke="#ece5d9" stroke-width="23" fill="none" stroke-linecap="round"/>
+      ${arcs}${ticks}${needle}
+    </svg>
+    <div class="meter-labels">${d.meterLabels.map((label) => `<span>${escapeHtml(label)}</span>`).join("")}</div>
+    <div class="meter-detail"><span>${escapeHtml(d.heuristic)}</span><strong class="meter-risk">${escapeHtml(riskText)}</strong></div>
+  </div>`;
+}
+
 function shell() {
   const d = t();
   document.documentElement.lang = state.locale;
@@ -262,7 +295,7 @@ function shell() {
       <div class="identity">
         <div class="cat-mark">${CAT}</div>
         <div class="brand">
-          <div class="brand-line"><h1>Fraud-O-Mat</h1><span class="version">v3.4</span></div>
+          <div class="brand-line"><h1>Fraud-O-Mat</h1><span class="version">v3.4 rev.1</span></div>
           <span class="red-stamp">BULLSHIT DETECTOR</span>
         </div>
         <p class="tagline">${escapeHtml(d.slogan)}</p>
@@ -335,7 +368,7 @@ function shell() {
         </div>
       </section>
     </main>
-    <footer class="footer"><span>© 2026 Fraud-O-Mat · v3.4</span><span>${escapeHtml(d.footer)}</span></footer>
+    <footer class="footer"><span>© 2026 Fraud-O-Mat · v3.4 rev.1</span><span>${escapeHtml(d.footer)}</span></footer>
   </div>`;
 
   const textarea = document.querySelector<HTMLTextAreaElement>("#offer")!;
@@ -504,12 +537,8 @@ function renderReport() {
   if (status) status.textContent = isDemo ? d.demo : d.live;
 
   const formal = current.formal;
-  const riskLevel = formal.riskLevel === "high" ? "high" : formal.riskLevel === "medium" ? "medium" : "low";
   const meter = document.querySelector("#risk-meter");
-  if (meter) meter.innerHTML = `<div class="meter-arc ${riskLevel}" aria-hidden="true">◔</div>
-    <div><span class="meter-caption">${escapeHtml(d.heuristic)}</span>
-    <strong class="meter-score">${Number(formal.riskIndex).toFixed(1)} <small>/ 10</small></strong>
-    <span class="meter-risk">${escapeHtml(d.level[levelIndex(riskLevel)])}</span></div>`;
+  if (meter) meter.innerHTML = bullMeter(formal);
 
   const formalBody = document.querySelector("#formal-body");
   if (formalBody) {
