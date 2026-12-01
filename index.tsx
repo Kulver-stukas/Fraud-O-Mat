@@ -295,7 +295,7 @@ function shell() {
       <div class="identity">
         <div class="cat-mark">${CAT}</div>
         <div class="brand">
-          <div class="brand-line"><h1>Fraud-O-Mat</h1><span class="version">v3.4 rev.1</span></div>
+          <div class="brand-line"><h1>Fraud-O-Mat</h1><span class="version">v3.4 rev.2</span></div>
           <span class="red-stamp">BULLSHIT DETECTOR</span>
         </div>
         <p class="tagline">${escapeHtml(d.slogan)}</p>
@@ -368,7 +368,7 @@ function shell() {
         </div>
       </section>
     </main>
-    <footer class="footer"><span>© 2026 Fraud-O-Mat · v3.4 rev.1</span><span>${escapeHtml(d.footer)}</span></footer>
+    <footer class="footer"><span>© 2026 Fraud-O-Mat · v3.4 rev.2</span><span>${escapeHtml(d.footer)}</span></footer>
   </div>`;
 
   const textarea = document.querySelector<HTMLTextAreaElement>("#offer")!;

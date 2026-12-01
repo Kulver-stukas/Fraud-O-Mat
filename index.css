@@ -16,14 +16,7 @@
 html { min-width: 320px; scroll-behavior: smooth; }
 body {
   margin: 0; min-height: 100vh;
-  background-color: #e8dfd1;
-  background-image:
-    linear-gradient(180deg, rgba(247,243,235,.35), rgba(247,243,235,.48)),
-    url("./assets/investigation-desk.png");
-  background-position: center top, center top;
-  background-size: cover, cover;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  background-color: #efebe4;
 }
 button, textarea { font: inherit; }
 button { cursor: pointer; }
@@ -31,7 +24,39 @@ button:disabled { cursor: not-allowed; }
 button:focus-visible, textarea:focus-visible {
   outline: 3px solid rgba(73, 117, 183, .47); outline-offset: 3px;
 }
-.page-shell { max-width: 1580px; margin: 0 auto; padding: 22px 26px 20px; position: relative; }
+.page-shell { max-width: 1580px; margin: 0 auto; padding: 22px 26px 20px; position: relative; isolation: isolate; }
+/* Illustrated header only: keep the report reading surface quiet. */
+.page-shell::before {
+  content: "";
+  position: absolute; z-index: -1; pointer-events: none;
+  inset: 0 0 auto; height: clamp(430px, 32vw, 505px);
+  background-image:
+    linear-gradient(180deg, rgba(239,235,228,.22) 0%, rgba(239,235,228,.03) 30%, rgba(239,235,228,.02) 77%, #efebe4 100%),
+    url("./assets/investigation-cat-hero.webp");
+  background-position: center top;
+  background-size: 100% 100%, cover;
+  background-repeat: no-repeat;
+}
+@media (min-width: 1200px) {
+  .input-card {
+    width: calc(100% - clamp(200px, 15vw, 240px));
+    margin-left: clamp(20px, 2vw, 32px);
+  }
+}
+@media (max-width: 1199px) {
+  .page-shell::before {
+    height: 465px;
+    background-size: 100% 100%, auto 100%;
+    background-position: center top, center top;
+    opacity: .65;
+  }
+}
+@media (max-width: 550px) {
+  .page-shell::before {
+    height: 385px;
+    opacity: .46;
+  }
+}
 
 .masthead { display: flex; align-items: center; justify-content: space-between;
   gap: 22px; padding: 5px 8px 24px; }
@@ -194,7 +219,6 @@ button:focus-visible, textarea:focus-visible {
   .formal-panel .panel-heading { flex: 0 1 auto; }
   .formal-panel .risk-meter { flex: 0 1 auto; width: min(100%, 280px); margin: 0 auto; align-self: center; }
   .meter-labels { font-size: 10px; }
-  body { background-attachment: scroll; background-size: auto, auto 100vh; }
 }
 .report-summary { color: #555d63; font-size: 12px; line-height: 1.48;
   padding: 13px 6px 12px; margin: 0; }

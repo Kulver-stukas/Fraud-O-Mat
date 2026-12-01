@@ -1,9 +1,11 @@
-# Fraud-O-Mat v3.4 rev.1
+# Fraud-O-Mat v3.4 rev.2
 
 An intentionally satirical, deliberately non-authoritative analyzer of marketing offers.
 Formal assessment comes first; a sarcastic reading of the **same text** follows.
 
 ## What's new
+
+- Revision 2: a locally hosted illustrated noir cat detective hero, with desktop space reserved to reveal the character next to the input form. Responsive layout and the Bullshit Meter remain intact. No changes to the API, scoring or quota.
 
 - Revision 1: a locally hosted raster investigation-desk background and a bilingual, needle-based Bullshit Meter. The existing 0–10 heuristic and 3.5/6.5 thresholds are unchanged.
 
