@@ -233,22 +233,7 @@ function escapeHtml(input: unknown): string {
   })[char] || char);
 }
 
-const CAT = `<svg class="cat-svg" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-  <circle cx="60" cy="60" r="56" fill="#e7d8b8" stroke="#1d252e" stroke-width="3"/>
-  <path d="M31 51 27 19 49 35 70 31 95 18 91 54" fill="#25272a" stroke="#101519" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M42 35 34 27 35 42M80 34 88 26 86 42" fill="#b0aaa1"/>
-  <ellipse cx="61" cy="62" rx="34" ry="30" fill="#65625c"/>
-  <path d="M32 59Q58 40 89 59L85 77Q60 91 36 77Z" fill="#c1b7a6"/>
-  <path d="M39 52h19l5 3h20l-1 13-5 5H65l-5-7-4 7H42l-6-6-1-14z" fill="#11191e"/>
-  <path d="M61 60h-1" stroke="#d8c5a1" stroke-width="4"/>
-  <path d="M52 76q8 8 16 0" fill="none" stroke="#303235" stroke-width="2"/>
-  <path d="M53 71 61 76 68 71" fill="#27272a"/>
-  <path d="M22 95q11-12 27-14l11 13 12-13q19 2 29 14v14H22Z" fill="#222a32"/>
-  <path d="M49 81 60 95l12-14-4 22-8 8-8-8z" fill="#f3f0e8"/>
-  <path d="M59 94 64 94 69 114 57 114z" fill="#ac3334"/>
-  <path d="M22 95l16 5-5 8m67-13-16 5 6 8" stroke="#585b61" fill="none" stroke-width="2"/>
-  <path d="M37 77 16 73m22 9-22 2m69-7 19-4m-19 9 20 3" stroke="#262a2c" stroke-width="2"/>
-</svg>`;
+const CAT_MARK_URL = new URL("./assets/detective-cat-emblem.webp", import.meta.url).href;
 
 function levelIndex(level: AnalysisReport["formal"]["riskLevel"]): number {
   return level === "high" ? 2 : level === "medium" ? 1 : 0;
@@ -293,9 +278,9 @@ function shell() {
   <div class="page-shell">
     <header class="masthead">
       <div class="identity">
-        <div class="cat-mark">${CAT}</div>
+        <img class="cat-mark" src="${CAT_MARK_URL}" alt="" width="115" height="115" decoding="async">
         <div class="brand">
-          <div class="brand-line"><h1>Fraud-O-Mat</h1><span class="version">v3.4 rev.2</span></div>
+          <div class="brand-line"><h1>Fraud-O-Mat</h1><span class="version">v3.4 rev.3</span></div>
           <span class="red-stamp">BULLSHIT DETECTOR</span>
         </div>
         <p class="tagline">${escapeHtml(d.slogan)}</p>
@@ -368,7 +353,7 @@ function shell() {
         </div>
       </section>
     </main>
-    <footer class="footer"><span>© 2026 Fraud-O-Mat · v3.4 rev.2</span><span>${escapeHtml(d.footer)}</span></footer>
+    <footer class="footer"><span>© 2026 Fraud-O-Mat · v3.4 rev.3</span><span>${escapeHtml(d.footer)}</span></footer>
   </div>`;
 
   const textarea = document.querySelector<HTMLTextAreaElement>("#offer")!;

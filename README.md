@@ -1,9 +1,11 @@
-# Fraud-O-Mat v3.4 rev.2
+# Fraud-O-Mat v3.4 rev.3
 
 An intentionally satirical, deliberately non-authoritative analyzer of marketing offers.
 Formal assessment comes first; a sarcastic reading of the **same text** follows.
 
 ## What's new
+
+- Revision 3: replaces the simplified SVG masthead mascot with a locally hosted, transparent WebP noir detective cat portrait matching the illustrated hero. The emblem retains its independent responsive sizing. No changes to analysis, quota or server endpoints.
 
 - Revision 2: a locally hosted illustrated noir cat detective hero, with desktop space reserved to reveal the character next to the input form. Responsive layout and the Bullshit Meter remain intact. No changes to the API, scoring or quota.
 
